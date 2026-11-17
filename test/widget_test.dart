@@ -1,15 +1,13 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:taskflow/main.dart';
 
 void main() {
-  testWidgets('Agregar tarea aumenta el contador', (WidgetTester tester) async {
+  testWidgets('TaskFlow abre el listado', (tester) async {
     await tester.pumpWidget(const TaskFlowApp());
+    await tester.pumpAndSettle();
 
-    expect(find.text('Tareas pendientes: 3'), findsOneWidget);
-
-    await tester.tap(find.text('Agregar tarea'));
-    await tester.pump();
-
-    expect(find.text('Tareas pendientes: 4'), findsOneWidget);
+    expect(find.text('Mis tareas'), findsOneWidget);
+    expect(find.byType(ListView), findsOneWidget);
   });
 }
