@@ -56,3 +56,34 @@ DELETE /tasks/:id eliminar tarea
 
 La API concreta se elegirá después. Estas rutas son requisitos, no
 direcciones de un servidor ya conectado.
+## API de tareas
+
+TaskFlow consulta las tareas desde JSONPlaceholder, una API pública de práctica.
+
+URL exacta: https://jsonplaceholder.typicode.com/todos?userId=2
+
+Parámetro userId: 2 (definido en la constante userId de TaskApiService).
+
+Campos que llegan de la API: userId, id, title, completed.
+
+Valores que TaskFlow completa por defecto, porque la API no los envía:
+- description: "Sin descripción (API)"
+- priority: "Sin prioridad (API)"
+
+El campo completed de la API se asigna a isCompleted del modelo Task.
+
+Marcar una tarea como completada o pendiente todavía es un cambio local:
+solo modifica la copia en memoria y se pierde al reiniciar la app.
+## Estados de la lista de tareas
+
+La pantalla Mis tareas distingue cuatro estados:
+
+- Carga: aparece un indicador circular mientras se espera la respuesta de la API.
+  Se observa al abrir la app o al tocar el botón Actualizar de la barra superior.
+- Éxito: con internet, la API devuelve las tareas del usuario 2 y se muestra la lista.
+- Vacío: cambié temporalmente la constante userId de TaskApiService a 9999.
+  La API respondió una lista vacía y apareció "Todavía no hay tareas para mostrar."
+  con el botón Actualizar. Después restauré userId a 2.
+- Error: desactivé el internet y toqué Actualizar.
+  Apareció "No se pudieron cargar las tareas." con el botón Reintentar.
+  Al activar de nuevo internet y tocar Reintentar, la lista volvió sin reiniciar la app.
