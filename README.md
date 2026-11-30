@@ -87,3 +87,14 @@ La pantalla Mis tareas distingue cuatro estados:
 - Error: desactivé el internet y toqué Actualizar.
   Apareció "No se pudieron cargar las tareas." con el botón Reintentar.
   Al activar de nuevo internet y tocar Reintentar, la lista volvió sin reiniciar la app.
+  ## CRUD de tareas
+
+TaskFlow realiza las operaciones de escritura contra JSONPlaceholder:
+
+- POST /todos: crea una tarea desde el formulario Nueva tarea.
+- PATCH /todos/:id: edita el título desde el detalle (botón Editar título).
+- DELETE /todos/:id: elimina una tarea desde el detalle, después de confirmar.
+
+Importante: JSONPlaceholder simula las escrituras. Responde como si guardara
+los cambios, pero no los conserva. Al actualizar la lista o reiniciar la app,
+vuelven los datos originales. Además, toda tarea creada recibe el id 201.
