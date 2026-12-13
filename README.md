@@ -98,3 +98,53 @@ TaskFlow realiza las operaciones de escritura contra JSONPlaceholder:
 Importante: JSONPlaceholder simula las escrituras. Responde como si guardara
 los cambios, pero no los conserva. Al actualizar la lista o reiniciar la app,
 vuelven los datos originales. Además, toda tarea creada recibe el id 201.
+## TaskFlow
+
+Aplicación Flutter incremental del curso de la ULEAM (Prof. Edgardo Panchana). Permite listar, ver, crear, editar, completar, eliminar, buscar y filtrar tareas, y guardar el nombre del usuario.
+
+## Requisitos
+
+- Flutter SDK (canal stable) y Dart
+- Android SDK con un dispositivo físico o un emulador
+- Git
+
+## Instalación
+
+```bash
+git clone https://github.com/ronnimera5-png/taskflow.git
+cd taskflow
+flutter pub get
+flutter run
+```
+
+## Arquitectura
+
+La app está organizada por feature y por capas (MVVM + Repository):
+
+- `lib/main.dart`: crea el repositorio y el `TasksViewModel` con Provider.
+- `lib/app/taskflow_app.dart`: rutas con go_router (`/`, `/task/:id`, `/new`, `/settings`).
+- `lib/core/`: tema, `TaskFailure`, preferencias de usuario y pantalla de configuración.
+- `lib/features/tasks/domain/`: modelo `Task`.
+- `lib/features/tasks/data/`: `TaskApiService` (Dio), `TaskRepository`, `RemoteTaskRepository` y `LocalTaskRepository`.
+- `lib/features/tasks/presentation/`: `TasksViewModel`, pantallas y widgets.
+
+## API y limitaciones
+
+- Se usa JSONPlaceholder (`https://jsonplaceholder.typicode.com`) con `/todos?userId=2`.
+- POST, PATCH y DELETE son simulados: la API responde bien pero no guarda los cambios (al crear siempre devuelve id 201).
+- La API no tiene descripción ni prioridad, por eso se muestran valores por defecto.
+
+## Pruebas
+
+```bash
+flutter analyze
+flutter test
+```
+
+Incluye pruebas del modelo, del ViewModel con un repositorio falso y de widgets.
+
+## Capturas
+
+| Lista | Detalle | Formulario válido | Error de red |
+|---|---|---|---|
+| ![Lista](docs/capturas/s7_lista.png) | ![Detalle](docs/capturas/s7_detalle.png) | ![Formulario](docs/capturas/s9_valido.png) | ![Error](docs/capturas/s11_error_red.png) |
