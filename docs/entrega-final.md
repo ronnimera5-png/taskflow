@@ -2,7 +2,7 @@
 
 ## 1. Proyecto
 - Repositorio: https://github.com/ronnimera5-png/taskflow
-- APK: se entrega como archivo app-release.apk en la tarea de Moodle.
+- APK: https://github.com/ronnimera5-png/taskflow/releases/tag/v1.0.0
 - Problema que resuelve: TaskFlow permite organizar tareas pendientes en el celular. El usuario puede ver sus tareas, revisar el detalle, crear nuevas, marcarlas como completadas, editarlas, eliminarlas y buscarlas.
 - Usuario objetivo: estudiantes que necesitan llevar el control de sus tareas desde un teléfono Android.
 - Historial: el repositorio muestra al menos 16 commits del curso.
